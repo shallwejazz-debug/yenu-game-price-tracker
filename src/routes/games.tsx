@@ -1234,7 +1234,7 @@ function PriceRow({
           class="buy-link"
           href={`/go/${p.id}`}
           target="_blank"
-          rel="noopener"
+          rel="noopener nofollow sponsored"
         >
           구매 →
         </a>

@@ -763,8 +763,18 @@ admin.get('/', (c) => {
 // ============================================================
 
 admin.use('/api/*', async (c, next) => {
-  const expected =
-    c.env.ADMIN_TOKEN ?? 'dev-token'
+  // 토큰이 설정되지 않으면 기본값으로 열지 않고 관리자 기능을 막는다.
+  const expected = c.env.ADMIN_TOKEN
+
+  if (!expected) {
+    return c.json(
+      {
+        ok: false,
+        error: 'ADMIN_TOKEN이 설정되지 않았습니다.',
+      },
+      503
+    )
+  }
 
   const provided =
     c.req.header('X-Admin-Token') ?? ''
@@ -795,8 +805,18 @@ admin.use('*', async (c, next) => {
     return next()
   }
 
-  const expected =
-    c.env.ADMIN_TOKEN ?? 'dev-token'
+  // 토큰이 설정되지 않으면 기본값으로 열지 않고 관리자 기능을 막는다.
+  const expected = c.env.ADMIN_TOKEN
+
+  if (!expected) {
+    return c.json(
+      {
+        ok: false,
+        error: 'ADMIN_TOKEN이 설정되지 않았습니다.',
+      },
+      503
+    )
+  }
 
   const provided =
     c.req.header('X-Admin-Token') ?? ''

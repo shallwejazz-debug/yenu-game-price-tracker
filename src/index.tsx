@@ -145,7 +145,24 @@ app.route('/api', api)
 // ---------- 리다이렉터 (어필리에이트 보안 패턴) ----------
 // /go/:priceId 로 접속 → 서버에서 원본 URL + 어필리에이트 ID 결합 후 302 리다이렉트
 // 클라이언트는 최종 어필리에이트 링크를 직접 조작할 수 없음
+// 자신을 봇이라고 밝히는 요청은 제휴 링크로 넘기지 않는다(가짜 클릭 방지).
+// (?<!cu): CUBOT 휴대폰을 봇으로 오인하지 않도록 제외
+const KNOWN_BOT_RE =
+  /(?<!cu)bot|crawl|spider|slurp|yeti\/|facebookexternalhit|kakaotalk-scrap|headless|curl\/|wget\/|python|scrapy|go-http-client|axios\/|node-fetch/i
+
 app.get('/go/:priceId', async (c) => {
+  c.header('X-Robots-Tag', 'noindex, nofollow')
+  c.header('Cache-Control', 'no-store')
+
+  const userAgent = c.req.header('User-Agent') ?? ''
+  if (
+    c.req.raw.method === 'HEAD' ||
+    !userAgent.trim() ||
+    KNOWN_BOT_RE.test(userAgent)
+  ) {
+    return c.text('자동 접속은 구매 링크를 이용할 수 없습니다.', 403)
+  }
+
   const priceId = Number(c.req.param('priceId'))
   if (Number.isNaN(priceId)) return c.text('잘못된 요청', 400)
 
