@@ -59,7 +59,7 @@
         const rate = discountRate(r.price, original)
         const isLowest = section.currentLowest != null && r.price <= section.currentLowest
         const buy = r.go_url
-          ? `<a class="buy-link" href="${r.go_url}" target="_blank" rel="noopener">구매 →</a>`
+          ? `<a class="buy-link" href="${r.go_url}" target="_blank" rel="noopener nofollow sponsored">구매 →</a>`
           : ''
         return `<li class="price-row">
             <span class="source-name">${escapeHtml(r.sourceLabel)}</span>

@@ -48,7 +48,7 @@ export const renderer = jsxRenderer(
           />
 
           <link
-            href="/static/style.css?v=20260725-preorder-image-v1"
+            href="/static/style.css?v=20270102-freeze-v1"
             rel="stylesheet"
           />
         </head>
@@ -86,6 +86,12 @@ export const renderer = jsxRenderer(
             </div>
           </nav>
 
+          <div class="freeze-notice" role="note">
+            <strong>가격 갱신이 중단되었습니다.</strong>{' '}
+            표시된 가격은 2026년 7월 31일 기준이며, 현재 판매가와
+            다를 수 있습니다.
+          </div>
+
           {children}
 
           <footer class="site-footer">
@@ -102,7 +108,7 @@ export const renderer = jsxRenderer(
           </footer>
 
           <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-          <script src="/static/app.js"></script>
+          <script src="/static/app.js?v=20270102-freeze-v1"></script>
         </body>
       </html>
     )
